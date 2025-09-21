@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Combo Food Shop</title>
+<style>
+  /* Reset cơ bản */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    background: #f8f8f8;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #004d99;
+    color: white;
+    padding: 15px 20px;
+  }
+  header .logo {
+    font-size: 1.5em;
+    font-weight: bold;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .banner {
+    background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1350&q=80') no-repeat center/cover;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+  }
+
+  .container {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  /* Menu bên trái */
+  .menu {
+    flex: 2;
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+  }
+  .menu h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #004d99;
+    padding-bottom: 8px;
+  }
+  .combo-item {
+    border: 1px solid #ddd;
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+  .combo-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 15px;
+  }
+  .combo-info {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Giỏ hàng bên phải */
+  .cart {
+    flex: 1;
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .cart h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #004d99;
+    padding-bottom: 8px;
+  }
+  .note {
+    margin-bottom: 15px;
+  }
+  .total {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+  }
+  .order-btn {
+    background-color: #004d99;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+  }
+  .order-btn:hover {
+    background-color: #003366;
+  }
+
+  /* Mobile style */
+  @media (max-width: 768px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    nav {
+      margin-top: 10px;
+      width: 100%;
+    }
+    nav a {
+      margin-left: 0;
+      margin-right: 15px;
+      display: inline-block;
+      padding: 8px 0;
+    }
+
+    .banner {
+      font-size: 1.5em;
+      height: 150px;
+    }
+
+    .container {
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    .menu, .cart {
+      flex: unset;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .combo-item {
+      flex-direction: column;
+      justify-content: center;
+      font-weight: 700;
+      border: 1px solid #004d99;
+      align-items: center;
+    }
+    .combo-item img {
+      margin: 0 0 10px 0;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    .combo-info {
+      flex-direction: column;
+      width: 100%;
+      text-align: center;
+    }
+
+    .cart {
+      padding-bottom: 30px;
+    }
+
+    .total {
+      text-align: center;
+    }
+    .order-btn {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FoodShop</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<div class="banner">
+  Welcome to Our Food Shop!
+</div>
+
+<div class="container">
+  <div class="menu">
+    <h2>Menu</h2>
+    <div class="combo-item">
+      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=60&q=80" alt="Combo 1" />
+      <div class="combo-info">
+        <span>Combo 1</span>
+        <span>$5.00</span>
+      </div>
+    </div>
+    <div class="combo-item">
+      <img src="https://images.unsplash.com/photo-1604908177521-9160e0d09e99?auto=format&fit=crop&w=60&q=80" alt="Combo 2" />
+      <div class="combo-info">
+        <span>Combo 2</span>
+        <span>$7.50</span>
+      </div>
+    </div>
+    <div class="combo-item">
+      <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=60&q=80" alt="Combo 3" />
+      <div class="combo-info">
+        <span>Combo 3</span>
+        <span>$6.00</span>
+      </div>
+    </div>
+    <div class="combo-item">
+      <img src="https://images.unsplash.com/photo-1562967916-eb82221dfb36?auto=format&fit=crop&w=60&q=80" alt="Combo 4" />
+      <div class="combo-info">
+        <span>Combo 4</span>
+        <span>$8.00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart">
+    <h2>Shopping Cart</h2>
+    <textarea class="note" rows="4" placeholder="Write your note here..."></textarea>
+    <div class="total">Total: $0.00</div>
+    <button class="order-btn">Place Order</button>
+  </div>
+</div>
+
+</body>
+</html>
